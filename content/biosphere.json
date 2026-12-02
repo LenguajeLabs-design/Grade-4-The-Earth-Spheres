@@ -454,5 +454,119 @@
       "树需要什么才能生存？"
     ],
     "frame": "____是生物圈的一部分。"
+  },
+  "de": {
+    "language": "DEUTSCH",
+    "toolkitTitle": "Dein Werkzeugkasten zum Forschen",
+    "vocabTitle": "5 WÖRTER ZUM MERKEN",
+    "checkTitle": "PRÜFE DEIN WISSEN",
+    "talkTitle": "SPRICH WIE IN DER FORSCHUNG",
+    "imageNote": "Die Bilder sind fotorealistische Illustrationen, keine echten wissenschaftlichen Fotos.",
+    "coverTitle": "DIE BIOSPHÄRE",
+    "subtitle": "Die Welt der Lebewesen auf der Erde",
+    "coverQuestion": "Was lebt auf der Erde?",
+    "coverBody": "Schau dir Wälder, Tiere, Insekten und Menschen an. Die Biosphäre ist voller Leben!",
+    "pages": [
+      {
+        "title": "Was ist die Biosphäre?",
+        "caption": "SCHAU HIN: ein Lebensraum",
+        "body": [
+          "Zur Biosphäre gehören alle Lebewesen auf der Erde. Pflanzen, Tiere, Menschen und winzige Lebewesen sind alle ein Teil davon.",
+          "Lebewesen leben in vielen Lebensräumen, zum Beispiel in Wäldern, Meeren, Wüsten und Graslandschaften."
+        ],
+        "label": "ERSTAUNLICHE TATSACHE",
+        "callout": "Die Biosphäre gibt es fast überall auf der Erde, wo Leben möglich ist."
+      },
+      {
+        "title": "Pflanzen sind Lebewesen",
+        "caption": "Pflanzen wachsen in der Biosphäre",
+        "body": [
+          "Pflanzen gehören zur Biosphäre. Sie stellen Nahrung her und bieten vielen Tieren ein Zuhause.",
+          "Eine Pflanze braucht Wasser, Luft, Sonnenlicht und Boden, um gut zu wachsen."
+        ],
+        "label": "SCHAU HIN UND DENKE NACH",
+        "callout": "Welche Zeichen von Leben siehst du im Wald?"
+      },
+      {
+        "title": "Tiere sind Lebewesen",
+        "caption": "Ein Hirsch ist ein Tier",
+        "body": [
+          "Tiere gehören zur Biosphäre. Sie brauchen Nahrung, Wasser, Luft und einen geschützten Platz.",
+          "Manche Tiere leben an Land. Andere leben im Wasser oder in der Luft."
+        ],
+        "label": "VERBINDUNG ZWISCHEN DEN SPHÄREN",
+        "callout": "Ein Hirsch gehört zur Biosphäre. Zum Leben braucht er Wasser, Luft und Land."
+      },
+      {
+        "title": "Menschen sind Teil der Natur",
+        "caption": "Menschen erforschen und lernen",
+        "body": [
+          "Menschen sind Lebewesen. Deshalb gehören auch wir zur Biosphäre.",
+          "Menschen beobachten die Natur, schützen Lebensräume und lernen, wie die Systeme der Erde funktionieren."
+        ],
+        "label": "DIE BIOSPHÄRE ERMÖGLICHT LEBEN",
+        "callout": "Noch eine erstaunliche Aufgabe: Insekten wie Schmetterlinge tragen Pollen von Blüte zu Blüte. So helfen sie manchen Pflanzen, Samen zu bilden."
+      },
+      {
+        "title": "Lebewesen brauchen andere Sphären",
+        "caption": "Ein Baum braucht Luft, Wasser und Boden",
+        "body": [
+          "Ein Baum wächst im Boden der Geosphäre. Seine Wurzeln nehmen Wasser aus der Hydrosphäre auf.",
+          "Seine Blätter nutzen Gase aus der Atmosphäre. Der Baum selbst gehört zur Biosphäre."
+        ],
+        "label": "DAS LEBEN IST VERNETZT",
+        "diagram": [
+          "Hydrosphäre: Wasser hilft Pflanzen beim Wachsen.",
+          "Biosphäre: Zu den Lebewesen gehören Pflanzen, Tiere und Menschen.",
+          "Atmosphäre: Pflanzen nutzen Gase aus der Luft.",
+          "Geosphäre: Wurzeln wachsen im Boden."
+        ]
+      },
+      {
+        "title": "Auf der Erde hängt alles zusammen!",
+        "caption": "Lebewesen brauchen viele Systeme",
+        "body": [
+          "Jedes Lebewesen braucht andere Teile der Erde. Ein Wald braucht Wasser, Luft und gesunden Boden.",
+          "Auch Tiere und Menschen brauchen alle drei. Das Leben verbindet die Sphären miteinander."
+        ],
+        "label": "VIER SPHÄREN",
+        "callout": "Lebewesen können überleben, weil die Sphären der Erde zusammenwirken.",
+        "chips": [
+          "LUFT",
+          "WASSER",
+          "LAND",
+          "LEBEN"
+        ]
+      }
+    ],
+    "vocab": [
+      [
+        "Biosphäre",
+        "alle Lebewesen auf der Erde"
+      ],
+      [
+        "Lebensraum",
+        "ein Ort, an dem ein Lebewesen lebt"
+      ],
+      [
+        "Pflanze",
+        "ein Lebewesen, das im Boden oder im Wasser wächst"
+      ],
+      [
+        "Tier",
+        "ein Lebewesen, das Nahrung frisst"
+      ],
+      [
+        "Wurzeln",
+        "Teile einer Pflanze, die Wasser aufnehmen"
+      ]
+    ],
+    "questions": [
+      "Was ist die Biosphäre?",
+      "Nenne drei Lebewesen.",
+      "Was braucht ein Baum zum Leben?"
+    ],
+    "frame": "____ gehört zur Biosphäre.",
+    "source": "Quellen zur fachlichen Prüfung im Original: USGS Ecosystems Mission Area; NASA Earth Observatory; Sachthemen von National Geographic Kids."
   }
 }

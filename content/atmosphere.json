@@ -438,5 +438,115 @@
     "talkTitle": "像科学家一样表达",
     "frame": "我看到了____。它是大气的一部分。",
     "imageNote": "本读本中的图片是逼真插画，并非真实的科学照片。"
+  },
+  "de": {
+    "language": "DEUTSCH",
+    "coverTitle": "DIE ATMOSPHÄRE",
+    "subtitle": "Die unsichtbare Welt um uns herum",
+    "coverQuestion": "Kannst du die Luft sehen?",
+    "coverBody": "Schau nach oben. Schau dich um. Luft ist überall!",
+    "pages": [
+      {
+        "title": "Was ist die Atmosphäre?",
+        "caption": "SCHAU HIN: der blaue Schimmer um die Erde",
+        "body": [
+          "Die Atmosphäre ist eine Hülle aus Gasen um die Erde. Diese Gase bilden die Luft.",
+          "Den größten Teil der Luft können wir nicht sehen. Aber Luft ist überall um uns herum. Wir atmen jeden Tag Luft."
+        ],
+        "label": "ERSTAUNLICHE TATSACHE",
+        "callout": "Vom Weltall aus kann unsere Atmosphäre wie eine dünne blaue Linie aussehen."
+      },
+      {
+        "title": "Kannst du die Luft fühlen?",
+        "caption": "Ein Windsack bewegt sich im Wind",
+        "body": [
+          "Wind ist bewegte Luft. Wir können Wind auf unserer Haut fühlen.",
+          "Ein sanfter Wind heißt Brise. Starker Wind kann Äste bewegen und Wolken weiterschieben."
+        ],
+        "label": "SCHAU HIN UND DENKE NACH",
+        "callout": "Woran erkennst du, dass sich die Luft bewegt? Zeige auf etwas im Bild."
+      },
+      {
+        "title": "Woraus bestehen Wolken?",
+        "caption": "Winzige Tropfen bilden Wolken",
+        "body": [
+          "Wolken bestehen aus winzigen Wassertropfen oder kleinen Eiskristallen.",
+          "Wasserdampf kann in die Luft aufsteigen. Wenn die Luft abkühlt, können winzige Wassertropfen eine Wolke bilden."
+        ],
+        "label": "VERBINDUNG ZWISCHEN DEN SPHÄREN",
+        "callout": "Wolken entstehen in der Atmosphäre. Ihr Wasser verbindet sie auch mit der Hydrosphäre."
+      },
+      {
+        "title": "Wenn das Wetter wild wird",
+        "caption": "Ein Gewitter über dem Land",
+        "body": [
+          "Manche Wolken wachsen sehr hoch und werden dunkel. Ein Unwetter kann starken Wind, Regen, Donner und Blitze bringen.",
+          "Ein Blitz ist ein heller Lichtschein durch eine elektrische Entladung. Donner ist das Geräusch, das wir nach einem Blitz hören."
+        ],
+        "label": "BLEIB IN SICHERHEIT",
+        "callout": "Wenn du Donner hörst, geh in ein Gebäude."
+      },
+      {
+        "title": "Warum brauchen wir Luft?",
+        "caption": "DIE ATMOSPHÄRE HILFT DEM LEBEN",
+        "body": [
+          "Sie gibt Menschen und Tieren Luft zum Atmen.",
+          "Sie hilft dabei, die Erde warm genug für viele Lebewesen zu halten.",
+          "Noch eine erstaunliche Aufgabe: Hoch über uns hilft Ozon in der Atmosphäre, das Leben vor einem Teil der schädlichen Sonnenstrahlung zu schützen."
+        ],
+        "label": "SPRICH DARÜBER",
+        "callout": "Erkläre einem anderen Kind, wie die Atmosphäre dem Leben hilft. Nenne ein Beispiel."
+      },
+      {
+        "title": "Auf der Erde hängt alles zusammen!",
+        "caption": "Regen verbindet die Sphären der Erde",
+        "body": [
+          "Eine Wolke bildet sich in der Atmosphäre. Regen fällt aus der Wolke.",
+          "Regen bringt Wasser in die Flüsse. Er hilft Pflanzen beim Wachsen. Er kann Boden und kleine Steine bewegen."
+        ],
+        "label": "VIER SPHÄREN",
+        "callout": "Ein einziges Wetterereignis kann alle vier Sphären beeinflussen.",
+        "chips": [
+          "LUFT",
+          "WASSER",
+          "LAND",
+          "LEBEN"
+        ]
+      }
+    ],
+    "toolkitTitle": "Dein Werkzeugkasten zum Forschen",
+    "vocabTitle": "5 WÖRTER ZUM MERKEN",
+    "vocab": [
+      [
+        "Atmosphäre",
+        "die Lufthülle um die Erde"
+      ],
+      [
+        "Luft",
+        "ein Gemisch aus Gasen"
+      ],
+      [
+        "Wind",
+        "Luft, die sich bewegt"
+      ],
+      [
+        "Wolke",
+        "winzige Wassertropfen oder Eiskristalle in der Luft"
+      ],
+      [
+        "Unwetter",
+        "Wetter mit starkem Wind, Regen oder Blitzen"
+      ]
+    ],
+    "checkTitle": "PRÜFE DEIN WISSEN",
+    "questions": [
+      "Was ist die Atmosphäre?",
+      "Was ist Wind?",
+      "Nenne etwas, das du bei einem Unwetter siehst."
+    ],
+    "talkTitle": "SPRICH WIE IN DER FORSCHUNG",
+    "frame": "Ich sehe ____. Das gehört zur Atmosphäre.",
+    "source": "Quellen zur fachlichen Prüfung im Original: NASA Earth Observatory; NOAA/NESDIS Clouds; NOAA/NWS Lightning Safety.",
+    "imageNote": "Die Bilder sind fotorealistische Illustrationen, keine echten wissenschaftlichen Fotos."
   }
 }

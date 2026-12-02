@@ -6,8 +6,8 @@ One master website for the Biosphere, Hydrosphere, Geosphere and Atmosphere unit
 
 - Choose a sphere from the home page.
 - Follow Discover, Explore, Connect and Your mission.
-- Keep the English visible and reveal Japanese, Korean or Simplified Chinese after each paragraph.
-- Listen to an English paragraph, a translation, or a whole section. Included narration covers all four languages. Pause, resume, stop, change the reading speed, or choose an optional device voice.
+- Keep the English visible and reveal Japanese, Korean, Simplified Chinese or German after each paragraph.
+- Listen to an English paragraph, a narrated translation, or a whole section. Included narration covers English, Japanese, Korean and Chinese. German is available for reading without narration. Pause, resume, stop, change the reading speed, or choose an optional device voice for a narrated language.
 - Use the illustrated vocabulary, questions and sentence frames.
 - Open Reading settings for speed, text size, translation display, printing and voice choices. Pause and Stop appear in the compact toolbar during playback.
 
@@ -25,7 +25,7 @@ The URL becomes available after GitHub finishes its Pages deployment. All paths 
 
 ## Edit or rebuild
 
-The complete English and translated content lives in `content/`, one JSON file per sphere. Shared behavior and appearance live in `app.js` and `styles.css`.
+The complete English and translated content lives in `content/`, one JSON file per sphere. German uses the `de` key and the `de-DE` locale. Shared behavior and appearance live in `app.js` and `styles.css`.
 
 The rendered HTML is committed, so GitHub Pages needs no build command. To regenerate it after editing JSON:
 
@@ -52,4 +52,4 @@ Reading preferences are stored only in the browser. No student answers or person
 
 ## Geosphere extension
 
-`earthquakes-volcanoes.html` adds a reading-only extension designed to support Grade 4 learners working around WIDA 2–3. It includes nine short passages with Japanese, Korean and Simplified Chinese translations, a volcano cross-section, earthquake sequencing, vocabulary, questions and sentence frames. No audio files are added. Edit `content/earthquakes-volcanoes.json` and rebuild with the normal entry point. `tools/build_geosphere_extension.py` generates the extension; `extension.js` handles language and reading preferences. The Geosphere reader links to it from its cover and volcano topic.
+`earthquakes-volcanoes.html` adds a reading-only extension designed to support Grade 4 learners working around WIDA 2–3. It includes nine short passages with Japanese, Korean, Simplified Chinese and German translations, a volcano cross-section, earthquake sequencing, vocabulary, questions and sentence frames. No audio files are added. Edit `content/earthquakes-volcanoes.json` and rebuild with the normal entry point. `tools/build_geosphere_extension.py` generates the extension; `extension.js` handles language and reading preferences. The Geosphere reader links to it from its cover and volcano topic.
