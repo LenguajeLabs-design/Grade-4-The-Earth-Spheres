@@ -3,7 +3,7 @@
   const data = JSON.parse(document.getElementById('reader-data').textContent);
   const locales = {en:'en-US',ja:'ja-JP',ko:'ko-KR',zh:'zh-CN',de:'de-DE'};
   const names = {en:'English',ja:'日本語',ko:'한국어',zh:'简体中文',de:'Deutsch'};
-  const readingOnly = lang=>lang==='de';
+  const readingOnly = lang=>data.step===2||lang==='de';
   const listenLabels = {en:'Listen',ja:'聞く',ko:'듣기',zh:'朗读'};
   const ui = {
     ja:{hide:'訳を隠す',show:'訳を表示',section:'この部分を聞く'},
@@ -58,12 +58,14 @@
   function updateVoices(){
     voices=hasSpeech?synth.getVoices():[];
     voiceOptions(englishVoice,'en');
+    if(englishVoice)englishVoice.closest('.voice-fields').hidden=data.step===2;
+    if(rate)rate.closest('.tool-group').hidden=data.step===2;
     const group=document.getElementById('home-voice-group');
     if(group)group.hidden=code==='en'||readingOnly(code);
     if(code!=='en'&&!readingOnly(code))voiceOptions(homeVoice,code);
     document.querySelectorAll('[data-speak]').forEach(button=>{
       const lang=button.dataset.speak==='home'?code:'en';
-      if(button.dataset.speak==='home')button.hidden=code==='en'||readingOnly(lang);
+      button.hidden=readingOnly(lang)||(button.dataset.speak==='home'&&code==='en');
       if(readingOnly(lang)){button.disabled=true;return;}
       const available=Boolean(data.narration?.[lang]) || (hasSpeech && (lang==='en'||matchingVoices(lang).length>0));
       button.disabled=!available;
@@ -71,7 +73,7 @@
       else button.removeAttribute('title');
     });
     const note=document.getElementById('voice-note');
-    if(note)note.textContent=readingOnly(code)?'German translations are for reading. English read-aloud remains available.':data.narration?'Included narration gives you the same clear voice on different devices. You can also choose a device voice.':!hasSpeech?'Read-aloud is unavailable in this browser. You can still read and print every page.':code!=='en'&&!matchingVoices(code).length?names[code]+' audio is not available on this device. English audio and written translations are available.':'Clear device voices are selected automatically. You can choose another voice here.';
+    if(note)note.textContent=data.step===2?'Step 2 is for reading. Choose Step 1 for included narration.':readingOnly(code)?'German translations are for reading. English read-aloud remains available.':data.narration?'Included narration gives you the same clear voice on different devices. You can also choose a device voice.':!hasSpeech?'Read-aloud is unavailable in this browser. You can still read and print every page.':code!=='en'&&!matchingVoices(code).length?names[code]+' audio is not available on this device. English audio and written translations are available.':'Clear device voices are selected automatically. You can choose another voice here.';
   }
   function clearHighlight(){if(highlighted)highlighted.classList.remove('speaking');highlighted=null;}
   function highlight(target,lang){
@@ -200,6 +202,7 @@
   document.querySelectorAll('[data-section-home]').forEach(b=>b.addEventListener('click',()=>readSection(Number(b.dataset.sectionHome),code)));
   if(data.words){document.querySelectorAll('[data-word-en]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.wordEn);speak([{text:data.words.en[i].join('. '),target:'word-'+i}],'en','word');}));document.querySelectorAll('[data-word-home]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.wordHome);speak([{text:data.words[code][i].join('。 '),target:'word-'+i}],code,'word');}));}
   language.addEventListener('change',()=>{stopSpeech();code=language.value;prefs.set('language',code);renderLanguage();});
+  document.querySelectorAll('[data-reading-step]').forEach(link=>link.addEventListener('click',()=>{stopSpeech();const target=new URL(link.href);target.hash=window.location.hash;link.href=target.href;}));
   document.getElementById('translations-all')?.addEventListener('click',event=>{
     const button=event.currentTarget,open=button.getAttribute('aria-pressed')!=='true';
     translations.forEach(({content,toggle})=>{content.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?ui[code].hide:ui[code].show;});

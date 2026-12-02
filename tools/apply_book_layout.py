@@ -1,7 +1,7 @@
 """Adapt the user's Grade 5 four-section reader structure for Grade 4."""
 from pathlib import Path
 from html import escape as e
-import json,runpy
+import copy,json,runpy
 
 ROOT=Path(__file__).resolve().parents[1]
 g=runpy.run_path(str(ROOT/'tools'/'build_site.py'))
@@ -11,6 +11,7 @@ localized,paragraph=g['localized'],g['paragraph']
 LANGS=g['LANGS']
 GROUPS=[(0,),(1,2),(3,4),(5,)]
 LABELS=['Discover','Explore','Connect','Your mission']
+reader_path,reading_steps=g['reader_path'],g['reading_steps']
 
 def toolkit(d,data):
  out='<section class="toolkit" id="toolkit" aria-labelledby="toolkit-title"><h2 id="toolkit-title">Your scientist toolkit</h2><h3>5 words to remember</h3><div class="word-list">'
@@ -25,10 +26,19 @@ def toolkit(d,data):
  attrs=localized(data,{lang:d[lang]['frame'] for lang in LANGS[1:]})
  return out+f'</ol><h3>Talk like a scientist</h3><div class="frame"><p>{e(d["en"]["frame"])}</p><p class="frame-translation" {attrs}></p></div></section>'
 
-for sphere in ORDER:
- d=READERS[sphere];m=META[sphere]
- data={'paragraphs':[],'localized':{},'sections':[],'words':{lang:d[lang]['vocab'] for lang in LANGS}}
- body=header(sphere)+f'<main id="main" class="shell book-main"><div class="book-intro"><a href="index.html">← All four spheres</a><span>THE {m["label"].upper()} / GRADE 4</span></div>'
+for sphere,step in ((sphere,step) for sphere in ORDER for step in (1,2)):
+ d=copy.deepcopy(READERS[sphere]);m=META[sphere]
+ if step==2:
+  challenge=json.loads((ROOT/'content'/'step2'/f'{sphere}.json').read_text())
+  for lang in LANGS:
+   assert len(challenge[lang]['pages'])==len(d[lang]['pages']),(sphere,lang,'challenge topics differ')
+   for page,extra in zip(d[lang]['pages'],challenge[lang]['pages']):
+    assert len(page['body'])==len(extra['body']),(sphere,lang,'challenge paragraphs differ')
+    page['body']=extra['body']
+   d[lang]['questions']=challenge[lang]['questions'];d[lang]['frame']=challenge[lang]['frame']
+ data={'step':step,'paragraphs':[],'localized':{},'sections':[],'words':{lang:d[lang]['vocab'] for lang in LANGS}}
+ body=header(sphere,step)+f'<main id="main" class="shell book-main"><div class="book-intro"><a href="index.html">← All four spheres</a><span>THE {m["label"].upper()} / GRADE 4 · STEP {step}</span></div>'
+ body+=reading_steps(sphere,step)
  body+=tools()
  body+='<nav class="book-nav" aria-label="Reader sections">'+''.join(f'<a href="#section-{i+1}">{i+1:02d} {label}</a>' for i,label in enumerate(LABELS))+'</nav>'
  for gi,indices in enumerate(GROUPS):
@@ -36,7 +46,7 @@ for sphere in ORDER:
   body+=f'<article class="reading-section book-page" id="{ident}" aria-labelledby="{ident}-title">'
   if gi==0:
    ta=localized(data,{lang:d[lang]['coverTitle'] for lang in LANGS[1:]})
-   body+=f'<div class="book-hero" style="background-image:linear-gradient(0deg,#081b2bd9,#081b2b08),url(assets/images/{sphere}-2.webp)"><div class="eyebrow">EARTH EXPLORERS / SCIENCE READER</div><h1>The {m["label"]}</h1><p class="book-subtitle">{e(d["en"]["subtitle"])}</p><p class="book-home-title" {ta}></p>'
+   body+=f'<div class="book-hero" style="background-image:linear-gradient(0deg,#081b2bd9,#081b2b08),url(assets/images/{sphere}-2.webp)"><div class="eyebrow">EARTH EXPLORERS / STEP {step}</div><h1>The {m["label"]}</h1><p class="book-subtitle">{e(d["en"]["subtitle"])}</p><p class="book-home-title" {ta}></p>'
    if sphere=='geosphere':
     body+='<a class="extension-link" href="earthquakes-volcanoes.html">Earthquakes &amp; Volcanoes <span aria-hidden="true">→</span></a>'
    body+='</div>'
@@ -79,9 +89,9 @@ for sphere in ORDER:
   data['sections'].append(record)
   body+=f'</div><div class="book-page-footer"><span>Earth Explorers · {m["label"]} · Grade 4</span><span>{gi+1:02d} / 04</span></div></article>'
  next_sphere=ORDER[(ORDER.index(sphere)+1)%4]
- body+=f'<div class="next-spheres"><a href="index.html">← All four spheres</a><a href="{next_sphere}.html">Explore the {META[next_sphere]["label"]} →</a></div></main>'+footer()
+ body+=f'<div class="next-spheres"><a href="index.html">← All four spheres</a><a href="{reader_path(next_sphere,step)}">Explore the {META[next_sphere]["label"]} →</a></div></main>'+footer()
  narration_path=ROOT/'content'/'narration.json'
- if narration_path.exists():
+ if step==1 and narration_path.exists():
   narration=json.loads(narration_path.read_text())
   wanted={lang:set(p[lang] for p in data['paragraphs']) for lang in LANGS}
   for lang in LANGS:
@@ -89,10 +99,11 @@ for sphere in ORDER:
     wanted[lang].add(section['title'][lang]);wanted[lang].update(section.get('diagram',{}).get(lang,[]));wanted[lang].update(section.get('extra',{}).get(lang,[]))
    for pair in data['words'][lang]:wanted[lang].update(('. '.join(pair),'。 '.join(pair)))
   data['narration']={lang:{text:narration[lang][text] for text in sorted(wanted[lang])} for lang in LANGS if lang in narration}
- page=document('The '+m['label'],body,data,f'--accent:{m["accent"]};--tint:{m["tint"]}')
+ page=document('The '+m['label']+f' · Step {step}',body,data,f'--accent:{m["accent"]};--tint:{m["tint"]}')
+ if step==2:page=page.replace('and English read-aloud support.','and optional reading challenge passages.')
  page=page.replace('<body style=','<body class="reader-paper" style=')
- if sphere=='geosphere':page=page.replace('</head>','<link rel="stylesheet" href="geosphere-extension.css?v=20261106"></head>')
- (ROOT/f'{sphere}.html').write_text(page)
-print('Applied Grade 5-inspired four-section reader layout to all four spheres.')
+ if sphere=='geosphere':page=page.replace('</head>','<link rel="stylesheet" href="geosphere-extension.css?v=20261202-reading"></head>')
+ (ROOT/reader_path(sphere,step)).write_text(page)
+print('Built Step 1 and Step 2 in the four-section reader layout for all four spheres.')
 runpy.run_path(str(ROOT/'tools'/'build_geosphere_extension.py'))['build_extension'](g)
 print('Built the reading-only earthquakes and volcanoes extension.')
