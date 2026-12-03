@@ -66,4 +66,13 @@
  .extension-vocabulary{grid-template-columns:1fr 1fr}
  .extension-toolkit{break-before:page}
  .support-text,.extension-intro>p:not(.reading-badge),.extension-section .paragraph-block p,.extension-questions p,.extension-frames p{font-size:12pt;line-height:1.5}
+ .geosphere-extension .book-hero{min-height:35mm;padding:4mm}
+ .extension-intro,.extension-toolkit{padding:3mm 0}
+ .support-text,.extension-intro>p:not(.reading-badge),.extension-section .paragraph-block p,.extension-questions p,.extension-frames p{font-size:11pt;line-height:1.4}
+ .volcano-model{margin:3mm 0}
+ .volcano-model svg{max-height:35mm}
+ .extension-key>div{padding:1mm 0}
+ .extension-key{break-inside:avoid}
+ .extension-key p{font-size:10pt;line-height:1.35;margin:0}
+ .extension-questions li,.extension-frames>div{break-inside:avoid}
 }

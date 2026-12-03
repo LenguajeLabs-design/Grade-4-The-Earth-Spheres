@@ -458,5 +458,120 @@
       "冰是水圈的一部分吗？为什么？"
     ],
     "frame": "我看到了____。它是水圈的一部分。"
+  },
+  "de": {
+    "language": "DEUTSCH",
+    "toolkitTitle": "Dein Werkzeugkasten zum Forschen",
+    "vocabTitle": "5 WÖRTER ZUM MERKEN",
+    "checkTitle": "PRÜFE DEIN WISSEN",
+    "talkTitle": "SPRICH WIE IN DER FORSCHUNG",
+    "imageNote": "Die Bilder sind fotorealistische Illustrationen, keine echten wissenschaftlichen Fotos.",
+    "coverTitle": "DIE HYDROSPHÄRE",
+    "subtitle": "Wasser überall auf der Erde",
+    "coverQuestion": "Wo finden wir Wasser?",
+    "coverBody": "Schau dir Flüsse, Seen, Eis und Meere an. Wasser ist überall um uns herum!",
+    "pages": [
+      {
+        "title": "Was ist die Hydrosphäre?",
+        "caption": "SCHAU HIN: Wasser auf der Erde",
+        "body": [
+          "Die Hydrosphäre umfasst das gesamte Wasser auf der Erde. Wasser kann flüssig sein, als festes Eis vorkommen oder als Wasserdampf in der Luft sein.",
+          "Wir finden Wasser in Meeren, Seen, Flüssen, Bächen und sogar unter der Erde."
+        ],
+        "label": "ERSTAUNLICHE TATSACHE",
+        "callout": "Der größte Teil der Erdoberfläche ist mit Wasser bedeckt."
+      },
+      {
+        "title": "Wasser kann sich bewegen",
+        "caption": "Ein Fluss transportiert Wasser",
+        "body": [
+          "Flüsse und Bäche transportieren Wasser über das Land. Wasser kann schnell oder langsam fließen.",
+          "Fließendes Wasser kann das Land formen. Es kann Boden und winzige Gesteinsstücke mitnehmen."
+        ],
+        "label": "SCHAU HIN UND DENKE NACH",
+        "callout": "Woran erkennst du, dass sich das Wasser bewegt?"
+      },
+      {
+        "title": "Auch Eis ist Wasser",
+        "caption": "Ein Gletscher besteht aus gefrorenem Wasser",
+        "body": [
+          "Gletscher sind große Eismassen. Schnee und Eis gehören zur Hydrosphäre.",
+          "Gefrorenes Wasser kann auf Bergen und an sehr kalten Orten lange erhalten bleiben."
+        ],
+        "label": "VERBINDUNG ZWISCHEN DEN SPHÄREN",
+        "callout": "Ein Gletscher kann auf dem Land der Geosphäre liegen. Das Eis selbst gehört aber zur Hydrosphäre."
+      },
+      {
+        "title": "Warum ist Wasser wichtig?",
+        "caption": "Wasser hilft dem Leben auf der Erde",
+        "body": [
+          "Menschen, Tiere und Pflanzen brauchen Wasser zum Leben. Wasser hilft Lebewesen, am Leben zu bleiben.",
+          "Wasser verteilt auch Wärme auf der Erde und beeinflusst das Wetter."
+        ],
+        "label": "DIE HYDROSPHÄRE HILFT DEM LEBEN",
+        "callout": "Noch eine erstaunliche Aufgabe: Wasser kann seine Form ändern. Es kann gefrieren, schmelzen und verdunsten."
+      },
+      {
+        "title": "Wasser ist immer unterwegs",
+        "caption": "Wasser bewegt sich in einem Kreislauf",
+        "body": [
+          "Wasser kann in die Luft aufsteigen, Wolken bilden und als Regen oder Schnee herunterfallen.",
+          "Dann kann es durch Flüsse und Bäche zurück in Seen und Meere fließen."
+        ],
+        "label": "WASSERKREISLAUF",
+        "diagram": [
+          "Verdunstung: Wasser steigt als Wasserdampf auf.",
+          "Wolken bilden sich in der Luft.",
+          "Regen fällt.",
+          "Schnee und Eis.",
+          "Ein Fluss fließt ins Meer."
+        ]
+      },
+      {
+        "title": "Auf der Erde hängt alles zusammen!",
+        "caption": "Wasser verbindet die Sphären",
+        "body": [
+          "Regen fällt aus der Atmosphäre. Wasser fließt über das Land der Geosphäre.",
+          "Es hilft Pflanzen und Tieren in der Biosphäre. Dasselbe Wasser kann viele Teile der Erde miteinander verbinden."
+        ],
+        "label": "VIER SPHÄREN",
+        "callout": "Wasser ist gleichzeitig Teil vieler Systeme der Erde.",
+        "chips": [
+          "LUFT",
+          "WASSER",
+          "LAND",
+          "LEBEN"
+        ]
+      }
+    ],
+    "vocab": [
+      [
+        "Hydrosphäre",
+        "das gesamte Wasser auf der Erde"
+      ],
+      [
+        "Ozean",
+        "ein sehr großes Meer mit Salzwasser"
+      ],
+      [
+        "Fluss",
+        "Wasser, das über das Land fließt"
+      ],
+      [
+        "Gletscher",
+        "eine große Eismasse"
+      ],
+      [
+        "Wasserdampf",
+        "Wasser als Gas in der Luft"
+      ]
+    ],
+    "questions": [
+      "Was ist die Hydrosphäre?",
+      "Nenne zwei Orte, an denen wir Wasser finden.",
+      "Gehört Eis zur Hydrosphäre? Warum?"
+    ],
+    "frame": "Ich sehe ____. Das gehört zur Hydrosphäre.",
+    "source": "Quellen zur fachlichen Prüfung im Original: USGS Water Science School; NOAA Education; NASA Earth Observatory."
   }
 }

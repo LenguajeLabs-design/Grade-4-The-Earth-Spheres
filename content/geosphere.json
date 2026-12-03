@@ -454,5 +454,119 @@
       "风化和侵蚀有什么区别？"
     ],
     "frame": "我看到了____。它是地圈的一部分。"
+  },
+  "de": {
+    "language": "DEUTSCH",
+    "toolkitTitle": "Dein Werkzeugkasten zum Forschen",
+    "vocabTitle": "5 WÖRTER ZUM MERKEN",
+    "checkTitle": "PRÜFE DEIN WISSEN",
+    "talkTitle": "SPRICH WIE IN DER FORSCHUNG",
+    "imageNote": "Die Bilder sind fotorealistische Illustrationen, keine echten wissenschaftlichen Fotos.",
+    "coverTitle": "DIE GEOSPHÄRE",
+    "subtitle": "Der Boden unter unseren Füßen",
+    "coverQuestion": "Können sich Land und Gestein verändern?",
+    "coverBody": "Schau dir Berge, Schluchten, Boden und Vulkane an. Die Erdoberfläche verändert sich ständig!",
+    "pages": [
+      {
+        "title": "Was ist die Geosphäre?",
+        "caption": "SCHAU HIN: Land, Gestein und Berge",
+        "body": [
+          "Zur Geosphäre gehören das Gestein, der Boden, die Berge und das Land der Erde.",
+          "Auch das Gestein tief im Inneren der Erde gehört zur Geosphäre."
+        ],
+        "label": "ERSTAUNLICHE TATSACHE",
+        "callout": "Manche Berge sind sehr hoch. Sie bestehen aber alle aus Gestein der Geosphäre."
+      },
+      {
+        "title": "Gestein und Boden",
+        "caption": "Boden- und Gesteinsschichten",
+        "body": [
+          "Boden gehört zur Geosphäre. Viele Pflanzen wachsen darin, und viele Tiere leben im Boden oder darauf.",
+          "Gestein kann groß wie eine Felswand oder klein wie ein Kieselstein sein."
+        ],
+        "label": "SCHAU HIN UND DENKE NACH",
+        "callout": "Was fällt dir an den Bodenschichten und Steinen auf?"
+      },
+      {
+        "title": "Im Inneren der Erde ist es sehr heiß",
+        "caption": "Ein Vulkan stößt heißes Gestein aus",
+        "body": [
+          "Magma ist geschmolzenes Gestein unter der Erdoberfläche. Wenn Magma die Oberfläche erreicht, heißt es Lava.",
+          "Vulkane gehören zur Geosphäre. Bei einem Ausbruch kann heiße Lava über das Land fließen."
+        ],
+        "label": "VERBINDUNG ZWISCHEN DEN SPHÄREN",
+        "callout": "Ein Vulkan gehört zur Geosphäre. Sein Rauch und seine Asche beeinflussen aber auch die Atmosphäre."
+      },
+      {
+        "title": "Gestein kann sich verändern",
+        "caption": "Wasser formt das Land",
+        "body": [
+          "Bei der Verwitterung zerfällt Gestein in kleinere Stücke. Wind, Wasser, Eis und Temperaturwechsel können Verwitterung verursachen.",
+          "Bei der Erosion werden die kleinen Stücke an einen anderen Ort transportiert."
+        ],
+        "label": "DIE GEOSPHÄRE VERÄNDERT SICH",
+        "callout": "Noch eine erstaunliche Aufgabe: Fließendes Wasser kann sich über lange Zeit in Gestein einschneiden und Schluchten bilden."
+      },
+      {
+        "title": "Vom Gestein zum Sediment",
+        "caption": "Verwitterung und Erosion",
+        "body": [
+          "Gestein kann Risse bekommen und zerbrechen. Die kleinen Stücke nennt man Sediment.",
+          "Regen und Flüsse können Sediment wegtragen. Daraus kann an einem anderen Ort neues Land entstehen."
+        ],
+        "label": "GESTEIN VERÄNDERT SICH",
+        "diagram": [
+          "Verwitterung: durch Regen, Wind und Eis.",
+          "Gestein: festes Material der Erde.",
+          "Sediment: kleine Gesteinsstücke.",
+          "Erosion: Fließendes Wasser trägt Sediment weg."
+        ]
+      },
+      {
+        "title": "Auf der Erde hängt alles zusammen!",
+        "caption": "Das Land ist mit anderen Sphären verbunden",
+        "body": [
+          "Die Geosphäre bietet Boden für Pflanzen der Biosphäre. Flüsse der Hydrosphäre können Gestein und Boden transportieren.",
+          "Auch Wind und Regen aus der Atmosphäre können das Land verändern."
+        ],
+        "label": "VIER SPHÄREN",
+        "callout": "Das Land bleibt nicht immer gleich. Andere Sphären können es verändern.",
+        "chips": [
+          "LUFT",
+          "WASSER",
+          "LAND",
+          "LEBEN"
+        ]
+      }
+    ],
+    "vocab": [
+      [
+        "Geosphäre",
+        "das Gestein, das Land und das tiefe Innere der Erde"
+      ],
+      [
+        "Boden",
+        "die oberste Schicht des Landes, in der Pflanzen wachsen"
+      ],
+      [
+        "Magma",
+        "geschmolzenes Gestein unter der Erdoberfläche"
+      ],
+      [
+        "Verwitterung",
+        "das Zerfallen von Gestein in kleinere Stücke"
+      ],
+      [
+        "Erosion",
+        "der Transport von Gestein oder Boden an einen anderen Ort"
+      ]
+    ],
+    "questions": [
+      "Was ist die Geosphäre?",
+      "Was kann Gestein in kleinere Stücke zerbrechen?",
+      "Was ist der Unterschied zwischen Verwitterung und Erosion?"
+    ],
+    "frame": "Ich sehe ____. Das gehört zur Geosphäre.",
+    "source": "Quellen zur fachlichen Prüfung im Original: USGS; National Park Service Earth Science; NASA Earth Observatory."
   }
 }

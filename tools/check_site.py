@@ -5,6 +5,41 @@ from urllib.parse import urlsplit,unquote
 import json
 
 ROOT=Path(__file__).resolve().parents[1]
+LANGS=('en','ja','ko','zh','de')
+NARRATED_LANGS=('en','ja','ko','zh')
+
+def translated_shape(source,translated,context):
+    assert type(source) is type(translated),(context,'translation type mismatch')
+    if isinstance(source,dict):
+        assert source.keys()==translated.keys(),(context,'translation fields differ')
+        for key,value in source.items():translated_shape(value,translated[key],context+'.'+key)
+    elif isinstance(source,list):
+        assert len(source)==len(translated),(context,'translation list length differs')
+        for index,value in enumerate(source):translated_shape(value,translated[index],context+f'[{index}]')
+    else:
+        assert isinstance(translated,str) and translated.strip(),(context,'empty translation')
+
+for sphere in ('biosphere','hydrosphere','geosphere','atmosphere'):
+    content=json.loads((ROOT/'content'/f'{sphere}.json').read_text())
+    translated_shape(content['en'],content['de'],sphere+'.de')
+    challenge=json.loads((ROOT/'content'/'step2'/f'{sphere}.json').read_text())
+    for lang in LANGS:
+        translated_shape(challenge['en'],challenge[lang],sphere+'.step2.'+lang)
+        assert len(challenge[lang]['pages'])==len(content[lang]['pages'])
+        for base,extra in zip(content[lang]['pages'],challenge[lang]['pages']):
+            assert len(base['body'])==len(extra['body'])
+            assert all(a!=b for a,b in zip(base['body'],extra['body'])),(sphere,lang,'Step 2 repeats Step 1')
+
+def extension_translations(record):
+    if isinstance(record,dict):
+        if 'en' in record:
+            for lang in LANGS:translated_shape(record['en'],record[lang],'extension.'+lang)
+        else:
+            for value in record.values():extension_translations(value)
+    elif isinstance(record,list):
+        for value in record:extension_translations(value)
+extension_translations(json.loads((ROOT/'content'/'earthquakes-volcanoes.json').read_text()))
+
 class Page(HTMLParser):
     def __init__(self,path):
         super().__init__(convert_charrefs=True)
@@ -35,6 +70,11 @@ for name,page in pages.items():
         assert target.exists(),(name,'missing local link',raw)
         if u.fragment and target.suffix=='.html':
             assert u.fragment in pages[target.name].ids,(name,'missing anchor',raw)
+    if page.json:
+        d=json.loads(page.json)
+        assert '<option value="de">Deutsch · German</option>' in page.path.read_text(),(name,'German missing from selector')
+        for key,record in d['localized'].items():
+            assert all(isinstance(record.get(lang),str) and record[lang].strip() for lang in LANGS[1:]),(name,'missing localized translation',key)
     if name=='earthquakes-volcanoes.html':
         d=json.loads(page.json)
         assert d['audio'] is False and d['kind']=='extension'
@@ -42,21 +82,38 @@ for name,page in pages.items():
         assert len(d['paragraphs'])==9
         for record in d['paragraphs']:
             assert record['id'] in page.ids
-            assert all(record.get(lang,'').strip() for lang in ('en','ja','ko','zh'))
+            assert all(record.get(lang,'').strip() for lang in LANGS)
         assert 'earthquakes-volcanoes.html' in pages['geosphere.html'].links
         print(name,': nine translated paragraphs; reading-only extension and Geosphere link valid')
     elif name not in ('index.html','credits.html'):
         d=json.loads(page.json)
+        step=d['step']
+        assert step in (1,2)
+        assert 'data-reading-step="1"' in page.path.read_text() and 'data-reading-step="2"' in page.path.read_text()
+        sphere=name.removesuffix('.html').removesuffix('-step-2')
+        source=json.loads((ROOT/'content'/f'{sphere}.json').read_text())
+        passages=json.loads((ROOT/'content'/'step2'/f'{sphere}.json').read_text()) if step==2 else source
+        for record in d['paragraphs']:
+            parts=record['id'].split('-')
+            index=int(parts[1])-1
+            for lang in LANGS:
+                expected=source[lang]['pages'][index]['callout'] if parts[2]=='callout' else passages[lang]['pages'][index]['body'][int(parts[3])-1]
+                assert record[lang]==expected,(name,record['id'],lang,'published passage differs from source')
         assert page.sections==4,(name,'expected four reading sections')
         assert len(d['sections'])==4
         assert len(d['words']['en'])==5
         for p in d['paragraphs']:
             assert p['id'] in page.ids
-            assert all(isinstance(p.get(lang),str) and p[lang].strip() for lang in ('en','ja','ko','zh')),(name,'missing paragraph translation',p['id'])
+            assert all(isinstance(p.get(lang),str) and p[lang].strip() for lang in LANGS),(name,'missing paragraph translation',p['id'])
         for s in d['sections']:
             assert s['id'] in page.ids
-            assert all(s['title'].get(lang) for lang in ('en','ja','ko','zh'))
-        for lang in ('en','ja','ko','zh'):
+            assert all(s['title'].get(lang) for lang in LANGS)
+            for key in ('diagram','extra'):
+                if key in s:
+                    for lang in LANGS:translated_shape(s[key]['en'],s[key][lang],name+'.'+key+'.'+lang)
+        for lang in LANGS:translated_shape(d['words']['en'],d['words'][lang],name+'.words.'+lang)
+        assert set(d.get('narration',{}))==(set(NARRATED_LANGS) if step==1 else set()),(name,'unexpected narration languages')
+        for lang in NARRATED_LANGS if step==1 else ():
             clips=d['narration'][lang]
             spoken={p[lang] for p in d['paragraphs']}
             for s in d['sections']:
@@ -69,7 +126,8 @@ for name,page in pages.items():
             for text,raw in clips.items():
                 asset=ROOT/raw
                 assert asset.exists() and asset.stat().st_size>4500,(name,'missing or empty audio',raw)
-        print(name,': four sections,',len(d['paragraphs']),'complete multilingual paragraphs, five vocabulary entries; links and assets valid')
+        print(name,': Step',step,'with four sections,',len(d['paragraphs']),'complete multilingual paragraphs; links and assets valid')
 assert (ROOT/'.nojekyll').exists()
 print(len(pages),'HTML pages checked. GitHub Pages project-relative links are valid.')
-print('The original four readers retain their narration in all four languages; the extension has no audio.')
+print('German translations are complete across all readers, vocabulary and localized text.')
+print('The original four narrated languages are preserved; German, Step 2 and the extension require no audio.')

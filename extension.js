@@ -1,8 +1,8 @@
 (() => {
   'use strict';
   const data=JSON.parse(document.getElementById('reader-data').textContent);
-  const locales={en:'en-US',ja:'ja-JP',ko:'ko-KR',zh:'zh-CN'};
-  const labels={ja:{name:'日本語',show:'訳を表示',hide:'訳を隠す'},ko:{name:'한국어',show:'번역 보기',hide:'번역 숨기기'},zh:{name:'简体中文',show:'显示翻译',hide:'隐藏翻译'}};
+  const locales={en:'en-US',ja:'ja-JP',ko:'ko-KR',zh:'zh-CN',de:'de-DE'};
+  const labels={ja:{name:'日本語',show:'訳を表示',hide:'訳を隠す'},ko:{name:'한국어',show:'번역 보기',hide:'번역 숨기기'},zh:{name:'简体中文',show:'显示翻译',hide:'隐藏翻译'},de:{name:'Deutsch',show:'Übersetzung anzeigen',hide:'Übersetzung ausblenden'}};
   const prefs={get(key,fallback){try{return localStorage.getItem('earth-explorers-'+key)||fallback;}catch{return fallback;}},set(key,value){try{localStorage.setItem('earth-explorers-'+key,value);}catch{}}};
   const language=document.getElementById('language'),size=document.getElementById('text-size'),all=document.getElementById('translations-all');
   let code=prefs.get('language','en');if(!locales[code])code='en';language.value=code;
