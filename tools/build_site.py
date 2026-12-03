@@ -26,7 +26,7 @@ def reading_steps(sphere,step):
 
 def header(active='',step=1):
  nav=''.join(f'<a href="{reader_path(s,step)}"'+(' aria-current="page"' if s==active else '')+f'>{m["label"]}</a>' for s,m in META.items())
- return '<a class="skip" href="#main">Skip to reading</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◎</span><span><strong>Earth Explorers</strong><small>Grade 4 · Our connected planet</small></span></a><nav class="nav" aria-label="Earth’s spheres">'+nav+'</nav></div></header>'
+ return '<a class="skip" href="#main">Skip to reading</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◎</span><span><strong>Earth Explorers</strong><small>Our connected planet</small></span></a><nav class="nav" aria-label="Earth’s spheres">'+nav+'</nav></div></header>'
 
 def footer():
  return '<footer class="site-footer"><div class="shell footer-inner"><p>Earth Explorers · Grade 4 EAL<br>Read in English. Make meaning in your language.</p><p><a href="credits.html">Sources &amp; image credits</a> · <a href="https://github.com/LenguajeLabs-design/Grade-4-The-Earth-Spheres">GitHub</a></p></div></footer>'
