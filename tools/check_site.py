@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
 import json
+from hashlib import sha256
 
 ROOT=Path(__file__).resolve().parents[1]
 LANGS=('en','ja','ko','zh','de')
@@ -128,6 +129,22 @@ for name,page in pages.items():
                 assert asset.exists() and asset.stat().st_size>4500,(name,'missing or empty audio',raw)
         print(name,': Step',step,'with four sections,',len(d['paragraphs']),'complete multilingual paragraphs; links and assets valid')
 assert (ROOT/'.nojekyll').exists()
+manifest=json.loads((ROOT/'assets'/'pdf'/'manifest.json').read_text())
+assert manifest['version']==1
+for sphere in ('biosphere','hydrosphere','geosphere','atmosphere'):
+    for step in (1,2):
+        key=f'{sphere}-step-{step}'
+        record=manifest['readers'][key]
+        source=(ROOT/'content'/f'{sphere}.json').read_bytes()
+        if step==2:source+=(ROOT/'content'/'step2'/f'{sphere}.json').read_bytes()
+        assert record['source_sha256']==sha256(source).hexdigest(),(key,'PDFs are stale; run tools/build_pdfs.py')
+        assert {(f['language'],f['pages']) for f in record['files']}=={('en',1),*[(lang,2) for lang in LANGS]}
+        page=pages[f'{sphere}'+('-step-2' if step==2 else '')+'.html']
+        for f in record['files']:
+            path=ROOT/'assets'/'pdf'/f['path']
+            assert sha256(path.read_bytes()).hexdigest()==f['sha256'],(key,'PDF checksum differs',f['path'])
+            assert 'assets/pdf/'+f['path'] in page.links,(key,'PDF missing from download panel',f['path'])
+print('48 classroom PDFs are linked correctly and match the current source content.')
 print(len(pages),'HTML pages checked. GitHub Pages project-relative links are valid.')
 print('German translations are complete across all readers, vocabulary and localized text.')
 print('The original four narrated languages are preserved; German, Step 2 and the extension require no audio.')

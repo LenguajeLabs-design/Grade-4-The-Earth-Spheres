@@ -39,7 +39,7 @@ for sphere,step in ((sphere,step) for sphere in ORDER for step in (1,2)):
  data={'step':step,'paragraphs':[],'localized':{},'sections':[],'words':{lang:d[lang]['vocab'] for lang in LANGS}}
  body=header(sphere,step)+f'<main id="main" class="shell book-main"><div class="book-intro"><a href="index.html">← All four spheres</a><span>THE {m["label"].upper()} / GRADE 4 · STEP {step}</span></div>'
  body+=reading_steps(sphere,step)
- body+=tools()
+ body+=tools(sphere,step)
  body+='<nav class="book-nav" aria-label="Reader sections">'+''.join(f'<a href="#section-{i+1}">{i+1:02d} {label}</a>' for i,label in enumerate(LABELS))+'</nav>'
  for gi,indices in enumerate(GROUPS):
   ident=f'section-{gi+1}'

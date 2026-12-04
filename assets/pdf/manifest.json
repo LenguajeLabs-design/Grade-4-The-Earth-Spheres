@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "readers": {
+    "biosphere-step-1": {
+      "source_sha256": "b66092abdd50e415584d94fd1adb797cb702760b1c7508c8be0123834193129c",
+      "files": [
+        {
+          "path": "biosphere-step-1-en-1-page.pdf",
+          "language": "en",
+          "pages": 1,
+          "sha256": "6879afd1572cbe6a6747f98872bc9b3fdb1bf69fd1fc62392ac4ce8e3e391433",
+          "body_size": 12
+        },
+        {
+          "path": "biosphere-step-1-en-2-pages.pdf",
+          "language": "en",
+          "pages": 2,
+          "sha256": "a97791bd12895d686a5e238f6111a680f384cdc8c3bdf9565baa95a03efca559",
+          "body_size": 14
+        },
+        {
+          "path": "biosphere-step-1-ja-2-pages.pdf",
+          "language": "ja",
+          "pages": 2,
+          "sha256": "165d6c5a02ac379d52f29ef96f9ceded6d87bcf8316b349da968ddf0557a3cee",
+          "body_size": 12
+        },
+        {
+          "path": "biosphere-step-1-ko-2-pages.pdf",
+          "language": "ko",
+          "pages": 2,
+          "sha256": "bad0d77822530bd4a4c5580157639d7360833ea3f8b785a35db9c944d4e59aa4",
+          "body_size": 12
+        },
+        {
+          "path": "biosphere-step-1-zh-2-pages.pdf",
+          "language": "zh",
+          "pages": 2,
+          "sha256": "d142ce3b458cc6070c9b672643fe7ac70d5167b8e389cd667e4b37a00fdb38d3",
+          "body_size": 12
+        },
+        {
+          "path": "biosphere-step-1-de-2-pages.pdf",
+          "language": "de",
+          "pages": 2,
+          "sha256": "3b0f7fae3f69c4e8b9b5cf226adc64530cbc50e82f89f127af8b8f8110fa46e8",
+          "body_size": 12
+        }
+      ]
+    },
+    "biosphere-step-2": {
+      "source_sha256": "e910b2ff308f0efa1b471684c986f5bb2f7ec29a7a6d143ab2f998218cbe0e45",
+      "files": [
+        {
+          "path": "biosphere-step-2-en-1-page.pdf",
+          "language": "en",
+          "pages": 1,
+          "sha256": "872f8eb1ee3599f84cd54486d5c4e5e4e9ffa7dea89583c4232f66c8470f4070",
+          "body_size": 12
+        },
+        {
+          "path": "biosphere-step-2-en-2-pages.pdf",
+          "language": "en",
+          "pages": 2,
+          "sha256": "e123b1818e163d528abfbdb2bd39f0a0ab75ca128c542ad50a2ae8869dfba1dd",
+          "body_size": 14
+        },
+        {
+          "path": "biosphere-step-2-ja-2-pages.pdf",
+          "language": "ja",
+          "pages": 2,
+          "sha256": "6f64a0c2a167bc0c8636c4122d0cb8d53551da4f630abef9583cde6657a754d6",
+          "body_size": 11.75
+        },
+        {
+          "path": "biosphere-step-2-ko-2-pages.pdf",
+          "language": "ko",
+          "pages": 2,
+          "sha256": "9e61a52aa96702b7a34b6ffc3bbbe5acbd28839c391d63562bdbff443bcc9429",
+          "body_size": 11.75
+        },
+        {
+          "path": "biosphere-step-2-zh-2-pages.pdf",
+          "language": "zh",
+          "pages": 2,
+          "sha256": "2a03b4c7ef9288b455ec147cf493db9591e3ebb1a79d537a31737844379bf9d1",
+          "body_size": 12
+        },
+        {
+          "path": "biosphere-step-2-de-2-pages.pdf",
+          "language": "de",
+          "pages": 2,
+          "sha256": "0bb67a085a6bb5dc12c78ded317e5d68a2d588a401e240f6b88553f96ca36db6",
+          "body_size": 10.5
+        }
+      ]
+    },
+    "hydrosphere-step-1": {
+      "source_sha256": "0674b0898014d870a4c943a11fe5093a53957ac34f3ad68135bf0804436df382",
+      "files": [
+        {
+          "path": "hydrosphere-step-1-en-1-page.pdf",
+          "language": "en",
+          "pages": 1,
+          "sha256": "79ffcabf6d2da14042598efaa64536d5ec2dac33cc8e7d5e6c224f2a8e0d4dba",
+          "body_size": 12
+        },
+        {
+          "path": "hydrosphere-step-1-en-2-pages.pdf",
+          "language": "en",
+          "pages": 2,
+          "sha256": "02d7cf55b327df7931c4a8b4d47a71b44355cadad34f70d08b8a7866c0cdd024",
+          "body_size": 14
+        },
+        {
+          "path": "hydrosphere-step-1-ja-2-pages.pdf",
+          "language": "ja",
+          "pages": 2,
+          "sha256": "ed90c5a267249322150f5d75738e564688602ed2cdcbfaf90825702b722c0e72",
+          "body_size": 12
+        },
+        {
+          "path": "hydrosphere-step-1-ko-2-pages.pdf",
+          "language": "ko",
+          "pages": 2,
+          "sha256": "b929abfacec12c2bd803e215270f4ba4fcd1ef072bc1d8d0787367be09cd70aa",
+          "body_size": 12
+        },
+        {
+          "path": "hydrosphere-step-1-zh-2-pages.pdf",
+          "language": "zh",
+          "pages": 2,
+          "sha256": "1618df45c7a3e9c8eb0dd44560f6a65edbb715cc1aa44fa35137221c0078ff36",
+          "body_size": 12
+        },
+        {
+          "path": "hydrosphere-step-1-de-2-pages.pdf",
+          "language": "de",
+          "pages": 2,
+          "sha256": "e76cb722d991fe4d7167822d6db1c470f0532e3e055b4cb77a9c1f78cb1aba45",
+          "body_size": 12
+        }
+      ]
+    },
+    "hydrosphere-step-2": {
+      "source_sha256": "6a59fd66e27443255d96b99c1a1bb9df7f8eefa22127dcd1241db1b0dd97ea5c",
+      "files": [
+        {
+          "path": "hydrosphere-step-2-en-1-page.pdf",
+          "language": "en",
+          "pages": 1,
+          "sha256": "c1590b5bd5a9dfae157f53f4a151991760720af6a0f59a9046918cafeb5bcd12",
+          "body_size": 12
+        },
+        {
+          "path": "hydrosphere-step-2-en-2-pages.pdf",
+          "language": "en",
+          "pages": 2,
+          "sha256": "cc5760a54d39edb23bbfbd5de47c00926247554b4993b86203f9a3c46e41d6b3",
+          "body_size": 14
+        },
+        {
+          "path": "hydrosphere-step-2-ja-2-pages.pdf",
+          "language": "ja",
+          "pages": 2,
+          "sha256": "956543a57faf018cc202993d68c8d9b831378fab130856fcbd97e3280c24c1d9",
+          "body_size": 11.75
+        },
+        {
+          "path": "hydrosphere-step-2-ko-2-pages.pdf",
+          "language": "ko",
+          "pages": 2,
+          "sha256": "f0002193df0d8105a8b2760bc6dedf08b45eb53cc80dcfb5645add9e7cc4de4b",
+          "body_size": 12
+        },
+        {
+          "path": "hydrosphere-step-2-zh-2-pages.pdf",
+          "language": "zh",
+          "pages": 2,
+          "sha256": "2aef6edb53c70458a3b97c27d8e5e9a7ab5266055efb5ca043bfc520ffb2a1bc",
+          "body_size": 12
+        },
+        {
+          "path": "hydrosphere-step-2-de-2-pages.pdf",
+          "language": "de",
+          "pages": 2,
+          "sha256": "c17e691274a373384f2635ae975a4ebb359352ac2a0bb4263680f360cf192b68",
+          "body_size": 11.25
+        }
+      ]
+    },
+    "geosphere-step-1": {
+      "source_sha256": "cb96abe8832bd6f04a8f76df4f41a8f1223310af28b0c8aefc7ade9ae6c16162",
+      "files": [
+        {
+          "path": "geosphere-step-1-en-1-page.pdf",
+          "language": "en",
+          "pages": 1,
+          "sha256": "43e8e25715c22de95ec8519cf5b81242a1ec7698c3b599e76e9658b580ae9716",
+          "body_size": 12
+        },
+        {
+          "path": "geosphere-step-1-en-2-pages.pdf",
+          "language": "en",
+          "pages": 2,
+          "sha256": "b8d8ccab97765206c17aca2ab41aba96f25fc52435d9d86c057fad346cbac4e9",
+          "body_size": 14
+        },
+        {
+          "path": "geosphere-step-1-ja-2-pages.pdf",
+          "language": "ja",
+          "pages": 2,
+          "sha256": "7b17ef6a7b0517c4a43cab11bafa9c9698c02dc51065d88fb66efe02720c82a2",
+          "body_size": 12
+        },
+        {
+          "path": "geosphere-step-1-ko-2-pages.pdf",
+          "language": "ko",
+          "pages": 2,
+          "sha256": "afc9eb3f9c36199ce6efb241e931d3e14a6c6efffb266beb0dc7a4b011359611",
+          "body_size": 12
+        },
+        {
+          "path": "geosphere-step-1-zh-2-pages.pdf",
+          "language": "zh",
+          "pages": 2,
+          "sha256": "c586fe4e490fb884dc0d549fc0667aeb1dca1456b907e8469e7b32454bd4dc66",
+          "body_size": 12
+        },
+        {
+          "path": "geosphere-step-1-de-2-pages.pdf",
+          "language": "de",
+          "pages": 2,
+          "sha256": "ea9880d8492ca55503db10bda3e3f5e4fe327331b698f4472d1ed59180538c40",
+          "body_size": 12
+        }
+      ]
+    },
+    "geosphere-step-2": {
+      "source_sha256": "4703ea13ae143fcfe10574b5fbf20b6366737aa50f1350912f0156be04549a5e",
+      "files": [
+        {
+          "path": "geosphere-step-2-en-1-page.pdf",
+          "language": "en",
+          "pages": 1,
+          "sha256": "52fc2fdc2dc5950564bb5466caf5c376b3f382aa556f6cbe36002da2ba0ec2c8",
+          "body_size": 12
+        },
+        {
+          "path": "geosphere-step-2-en-2-pages.pdf",
+          "language": "en",
+          "pages": 2,
+          "sha256": "11b922a2581bb9b889c8c225e45bf8e6f3109e71cbc32caa2e4b96af8bac6e93",
+          "body_size": 14
+        },
+        {
+          "path": "geosphere-step-2-ja-2-pages.pdf",
+          "language": "ja",
+          "pages": 2,
+          "sha256": "eddd4bd098aa0710e45d050005b3f0f2b842591d88597a7326a80f047afdf295",
+          "body_size": 11.5
+        },
+        {
+          "path": "geosphere-step-2-ko-2-pages.pdf",
+          "language": "ko",
+          "pages": 2,
+          "sha256": "90129950052e3e0d33107c6d343a02e473c8417e49b4806d381babfca175d3b6",
+          "body_size": 12
+        },
+        {
+          "path": "geosphere-step-2-zh-2-pages.pdf",
+          "language": "zh",
+          "pages": 2,
+          "sha256": "4faf10e0b18aa5668ca4994eb91a0378813f9ac553796398be56bf3fb28ae471",
+          "body_size": 12
+        },
+        {
+          "path": "geosphere-step-2-de-2-pages.pdf",
+          "language": "de",
+          "pages": 2,
+          "sha256": "72f7d3e1b9d09e5448a67286cd2c76f180f41395c98356a04e1c498a39c53777",
+          "body_size": 10.5
+        }
+      ]
+    },
+    "atmosphere-step-1": {
+      "source_sha256": "eb3eb19d18ff69d29c0e952b1cd3f50065a5e028c1e3b1e37d47fbb9e2ab8cda",
+      "files": [
+        {
+          "path": "atmosphere-step-1-en-1-page.pdf",
+          "language": "en",
+          "pages": 1,
+          "sha256": "6780e7adc3563d42c89d5388cbdf853e1399e25dcfcd5e4b480191721ab30a19",
+          "body_size": 12
+        },
+        {
+          "path": "atmosphere-step-1-en-2-pages.pdf",
+          "language": "en",
+          "pages": 2,
+          "sha256": "a54f78583085544d191fd89e423f56a61dac2d942a0d84d75fa93c9696ed16ab",
+          "body_size": 14
+        },
+        {
+          "path": "atmosphere-step-1-ja-2-pages.pdf",
+          "language": "ja",
+          "pages": 2,
+          "sha256": "8b5031244e17c1249b253bdbe8bbbeb9b2f12a71577aa2f697e2e7a5d875e220",
+          "body_size": 12
+        },
+        {
+          "path": "atmosphere-step-1-ko-2-pages.pdf",
+          "language": "ko",
+          "pages": 2,
+          "sha256": "2a06124d8dade63a038207293d2a9f1291f1a8e50d2c174158e3c0d0649b7d4f",
+          "body_size": 12
+        },
+        {
+          "path": "atmosphere-step-1-zh-2-pages.pdf",
+          "language": "zh",
+          "pages": 2,
+          "sha256": "39fb65a4e7467f92ec8739390f7303b65242c8a9e92152b55f86324e376b90b8",
+          "body_size": 12
+        },
+        {
+          "path": "atmosphere-step-1-de-2-pages.pdf",
+          "language": "de",
+          "pages": 2,
+          "sha256": "e1f1fd022d67b32c8350bf4a72ce371e7369f0470432e978fb87ef0e84666092",
+          "body_size": 12
+        }
+      ]
+    },
+    "atmosphere-step-2": {
+      "source_sha256": "8cf8c58aee7b6cbd83beef2c9372d898887a8c1db1e200508a281d5b1f924266",
+      "files": [
+        {
+          "path": "atmosphere-step-2-en-1-page.pdf",
+          "language": "en",
+          "pages": 1,
+          "sha256": "8447888f851b02cb1c87ddeafbcb303ccd7d961541f206e49470a0e6550d1321",
+          "body_size": 12
+        },
+        {
+          "path": "atmosphere-step-2-en-2-pages.pdf",
+          "language": "en",
+          "pages": 2,
+          "sha256": "5aa7d775db2dcd39c2d8ef5dbf971cf871179c758291fecc6fb4f862a36c043c",
+          "body_size": 14
+        },
+        {
+          "path": "atmosphere-step-2-ja-2-pages.pdf",
+          "language": "ja",
+          "pages": 2,
+          "sha256": "258c73e9acc97ff6eb5e829ebfdfe188499a0a1e8aa46238cbbcb60cbe5f088c",
+          "body_size": 11.5
+        },
+        {
+          "path": "atmosphere-step-2-ko-2-pages.pdf",
+          "language": "ko",
+          "pages": 2,
+          "sha256": "2f03171e3b762097f17a38afb9d5304196b5e666b37aff9271f29e8d52d8eb4d",
+          "body_size": 11.75
+        },
+        {
+          "path": "atmosphere-step-2-zh-2-pages.pdf",
+          "language": "zh",
+          "pages": 2,
+          "sha256": "d3d448dbae5b898f36a21387f6293ce9770a4cba2c0a15db93fea6b0e73d9158",
+          "body_size": 11.75
+        },
+        {
+          "path": "atmosphere-step-2-de-2-pages.pdf",
+          "language": "de",
+          "pages": 2,
+          "sha256": "c5fc97e5b65d6d8b87fa5f97609b7edaa9dc3f6274116e650b81e388176fa8b3",
+          "body_size": 10.75
+        }
+      ]
+    }
+  }
+}
