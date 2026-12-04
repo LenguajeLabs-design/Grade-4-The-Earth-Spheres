@@ -12,7 +12,7 @@ One master website for the Biosphere, Hydrosphere, Geosphere and Atmosphere unit
 - Use the illustrated vocabulary, questions and sentence frames.
 - Step 2 is for reading without narration. Step 1 retains the included audio.
 - Open Reading settings for speed, text size, translation display, printing and voice choices. Pause and Stop appear in the compact toolbar during playback.
-- Open **Download classroom PDF** near the top of any main reader. Choose a compact **one-page English** edition, a **two-page English** edition with larger text, or a **two-page bilingual** edition with Japanese, Korean, Simplified Chinese or German alongside English. Downloads are ready-made PDFs with fixed page counts; no print settings are needed.
+- Open **Download illustrated PDF** near the top of any main reader. English editions use **two pages for Step 1** and **three pages for Step 2**. Bilingual editions use **three pages**, with Japanese, Korean, Simplified Chinese or German alongside English. Every edition includes two scene illustrations and a connection diagram from the site. Downloads are ready-made PDFs with fixed page counts; no print settings are needed.
 
 All illustrations and narration are stored with the site. No sign-in, translation service, application server, API key, paid speech service or build framework is required. Included synthetic narration uses Samantha (English), Kyoko (Japanese), Yuna (Korean) and Tingting (Chinese). Whole-paragraph clips keep the flow of each passage. Device/browser speech is an optional alternative and a fallback if a clip cannot load.
 
@@ -43,7 +43,7 @@ Use `apply_book_layout.py` as the build entry point to preserve the Grade 5-styl
 
 ### Classroom PDF downloads
 
-The 48 committed PDFs in `assets/pdf/` cover both steps of all four main readers. They retain every reading paragraph, callout, diagram key, vocabulary item, question and sentence frame. These are text editions for classroom copying; illustrations remain in the online readers. Bilingual passages are aligned side by side, including translations that are collapsed on screen. The separate earthquakes-and-volcanoes extension keeps its existing illustrated print option.
+The 40 illustrated PDFs linked from the readers cover both steps of all four main readers. They retain every reading paragraph, callout, diagram key, vocabulary item, question and sentence frame. Each includes two original scene illustrations and a connection diagram, with English and translated captions. Diagram keys stay on the same page as their diagram. Bilingual passages are aligned side by side, including translations that are collapsed on screen. The original text-only PDFs remain at their previous URLs for existing links; the download panel now offers illustrated editions. The separate earthquakes-and-volcanoes extension keeps its existing illustrated print option.
 
 After changing content JSON, regenerate the PDFs as well as the HTML:
 
@@ -55,7 +55,7 @@ python3 tools/check_site.py
 python3 tools/check_pdfs.py
 ```
 
-Use a TrueType font licensed for PDF embedding with complete Japanese, Korean and Simplified Chinese coverage. The committed editions were built with Arial Unicode on macOS; its normal path `/Library/Fonts/Arial Unicode.ttf` is the default. Other systems can pass a suitable local font with `--unicode-font` or `EARTH_PDF_UNICODE_FONT`. Fonts are subset and embedded in the CJK PDFs. Latin text uses standard PDF Helvetica. PDF generation is optional for serving the site, but required after content changes. `check_site.py` uses the manifest to reject stale PDFs and broken download links without extra dependencies; `check_pdfs.py` verifies page counts and complete bilingual text.
+Use a TrueType font licensed for PDF embedding with complete Japanese, Korean and Simplified Chinese coverage. The committed editions were built with Arial Unicode on macOS; its normal path `/Library/Fonts/Arial Unicode.ttf` is the default. Other systems can pass a suitable local font with `--unicode-font` or `EARTH_PDF_UNICODE_FONT`. Fonts are subset and embedded in the CJK PDFs. Latin text uses standard PDF Helvetica. PDF generation is optional for serving the site, but required after content or selected illustration changes. `check_site.py` checks text and image hashes in the manifest to reject stale PDFs and broken download links without extra dependencies; `check_pdfs.py` verifies page counts, three embedded visuals per edition and complete bilingual text.
 
 For local preview:
 
