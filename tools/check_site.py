@@ -130,21 +130,23 @@ for name,page in pages.items():
         print(name,': Step',step,'with four sections,',len(d['paragraphs']),'complete multilingual paragraphs; links and assets valid')
 assert (ROOT/'.nojekyll').exists()
 manifest=json.loads((ROOT/'assets'/'pdf'/'manifest.json').read_text())
-assert manifest['version']==1
+assert manifest['version']==2
 for sphere in ('biosphere','hydrosphere','geosphere','atmosphere'):
     for step in (1,2):
         key=f'{sphere}-step-{step}'
         record=manifest['readers'][key]
         source=(ROOT/'content'/f'{sphere}.json').read_bytes()
         if step==2:source+=(ROOT/'content'/'step2'/f'{sphere}.json').read_bytes()
+        assert record['visuals']==[f'assets/images/{sphere}-{n}.webp' for n in (2,4,7 if sphere=='atmosphere' else 6)]
+        for visual in record['visuals']:source+=(ROOT/visual).read_bytes()
         assert record['source_sha256']==sha256(source).hexdigest(),(key,'PDFs are stale; run tools/build_pdfs.py')
-        assert {(f['language'],f['pages']) for f in record['files']}=={('en',1),*[(lang,2) for lang in LANGS]}
+        assert {(f['language'],f['pages']) for f in record['files']}=={(lang,2 if lang=='en' and step==1 else 3) for lang in LANGS}
         page=pages[f'{sphere}'+('-step-2' if step==2 else '')+'.html']
         for f in record['files']:
             path=ROOT/'assets'/'pdf'/f['path']
             assert sha256(path.read_bytes()).hexdigest()==f['sha256'],(key,'PDF checksum differs',f['path'])
             assert 'assets/pdf/'+f['path'] in page.links,(key,'PDF missing from download panel',f['path'])
-print('48 classroom PDFs are linked correctly and match the current source content.')
+print('40 illustrated classroom PDFs are linked correctly and match the current text and image sources.')
 print(len(pages),'HTML pages checked. GitHub Pages project-relative links are valid.')
 print('German translations are complete across all readers, vocabulary and localized text.')
 print('The original four narrated languages are preserved; German, Step 2 and the extension require no audio.')

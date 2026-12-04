@@ -49,11 +49,12 @@ def paragraph(data,en,tr,ident):
  return f'<div class="paragraph-block" id="{ident}"><p>{e(en)}</p><button class="listen" type="button" data-speak="en" aria-label="Read this English paragraph">▶ Listen in English</button></div>'
 
 def pdf_downloads(sphere,step):
- editions=[('en',1,'English','Compact · 1 page'),('en',2,'English','Larger text · 2 pages'),('ja',2,'English + 日本語','Japanese · 2 pages'),('ko',2,'English + 한국어','Korean · 2 pages'),('zh',2,'English + 简体中文','Chinese · 2 pages'),('de',2,'English + Deutsch','German · 2 pages')]
- links=''.join(f'<a href="assets/pdf/{sphere}-step-{step}-{lang}-{pages}-page'+('s' if pages==2 else '')+f'.pdf" download><strong>{label}</strong><span>{description}</span><span class="pdf-link-icon" aria-hidden="true">↓</span></a>' for lang,pages,label,description in editions)
- return ('<details class="pdf-download"><summary><span>Download classroom PDF</span><span class="pdf-page-count">1–2 pages</span></summary><div class="pdf-panel">'
-  '<p>Full reading text, vocabulary and questions in a print-friendly A4 handout. Bilingual editions keep English and the translation side by side.</p>'
-  '<div class="pdf-editions">'+links+'</div><p class="pdf-note">Text editions for easy copying. Explore the illustrations in the online reader.</p></div></details>')
+ english_pages=2 if step==1 else 3
+ editions=[('en',english_pages,'English',f'Illustrated · {english_pages} pages'),('ja',3,'English + 日本語','Japanese · 3 pages'),('ko',3,'English + 한국어','Korean · 3 pages'),('zh',3,'English + 简体中文','Chinese · 3 pages'),('de',3,'English + Deutsch','German · 3 pages')]
+ links=''.join(f'<a href="assets/pdf/{sphere}-step-{step}-{lang}-{pages}-pages-illustrated.pdf" download><strong>{label}</strong><span>{description}</span><span class="pdf-link-icon" aria-hidden="true">↓</span></a>' for lang,pages,label,description in editions)
+ return ('<details class="pdf-download"><summary><span>Download illustrated PDF</span><span class="pdf-page-count">'+('2–3 pages' if step==1 else '3 pages')+'</span></summary><div class="pdf-panel">'
+  '<p>Original site illustrations and diagrams, full reading text, vocabulary and questions in an A4 handout. Bilingual editions keep English and the translation side by side.</p>'
+  '<div class="pdf-editions">'+links+'</div><p class="pdf-note">Every edition includes two scene illustrations and a connection diagram. Ready to download and print.</p></div></details>')
 
 def tools(sphere=None,step=1):
  return ((pdf_downloads(sphere,step) if sphere else '')+'<div class="tools" role="region" aria-label="Reading and listening tools">'
