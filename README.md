@@ -12,6 +12,7 @@ One master website for the Biosphere, Hydrosphere, Geosphere and Atmosphere unit
 - Use the illustrated vocabulary, questions and sentence frames.
 - Step 2 is for reading without narration. Step 1 retains the included audio.
 - Open Reading settings for speed, text size, translation display, printing and voice choices. Pause and Stop appear in the compact toolbar during playback.
+- Open **Download classroom PDF** near the top of any main reader. Choose a compact **one-page English** edition, a **two-page English** edition with larger text, or a **two-page bilingual** edition with Japanese, Korean, Simplified Chinese or German alongside English. Downloads are ready-made PDFs with fixed page counts; no print settings are needed.
 
 All illustrations and narration are stored with the site. No sign-in, translation service, application server, API key, paid speech service or build framework is required. Included synthetic narration uses Samantha (English), Kyoko (Japanese), Yuna (Korean) and Tingting (Chinese). Whole-paragraph clips keep the flow of each passage. Device/browser speech is an optional alternative and a fallback if a clip cannot load.
 
@@ -39,6 +40,22 @@ python3 tools/check_site.py
 ```
 
 Use `apply_book_layout.py` as the build entry point to preserve the Grade 5-style four-section layout. It also updates the home page and credits. The generator uses Python's standard library only. It does not require the original PDFs or anything outside this repository.
+
+### Classroom PDF downloads
+
+The 48 committed PDFs in `assets/pdf/` cover both steps of all four main readers. They retain every reading paragraph, callout, diagram key, vocabulary item, question and sentence frame. These are text editions for classroom copying; illustrations remain in the online readers. Bilingual passages are aligned side by side, including translations that are collapsed on screen. The separate earthquakes-and-volcanoes extension keeps its existing illustrated print option.
+
+After changing content JSON, regenerate the PDFs as well as the HTML:
+
+```sh
+python3 -m pip install -r tools/pdf-requirements.txt
+python3 tools/build_pdfs.py --unicode-font /path/to/a/CJK-capable-font.ttf
+python3 tools/apply_book_layout.py
+python3 tools/check_site.py
+python3 tools/check_pdfs.py
+```
+
+Use a TrueType font licensed for PDF embedding with complete Japanese, Korean and Simplified Chinese coverage. The committed editions were built with Arial Unicode on macOS; its normal path `/Library/Fonts/Arial Unicode.ttf` is the default. Other systems can pass a suitable local font with `--unicode-font` or `EARTH_PDF_UNICODE_FONT`. Fonts are subset and embedded in the CJK PDFs. Latin text uses standard PDF Helvetica. PDF generation is optional for serving the site, but required after content changes. `check_site.py` uses the manifest to reject stale PDFs and broken download links without extra dependencies; `check_pdfs.py` verifies page counts and complete bilingual text.
 
 For local preview:
 
